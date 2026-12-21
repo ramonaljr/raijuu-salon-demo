@@ -89,7 +89,7 @@ export function PremiumNav() {
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
             ? "border-b border-espresso/10 bg-parchment/95 backdrop-blur-md"
-            : "border-b border-transparent bg-linear-to-b from-parchment/80 to-transparent max-lg:bg-parchment/90"
+            : "border-b border-transparent bg-linear-to-b from-parchment/80 to-transparent bg-no-repeat max-lg:bg-parchment/90"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[74px] sm:px-8 lg:px-10">
