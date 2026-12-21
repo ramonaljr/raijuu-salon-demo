@@ -88,8 +88,8 @@ export function PremiumNav() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-parchment/12 bg-espresso/92 backdrop-blur-md"
-            : "border-b border-transparent bg-gradient-to-b from-espresso/55 to-transparent"
+            ? "border-b border-espresso/10 bg-parchment/95 backdrop-blur-md"
+            : "border-b border-transparent bg-linear-to-b from-parchment/80 to-transparent max-lg:bg-parchment/90"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[74px] sm:px-8 lg:px-10">
@@ -99,7 +99,7 @@ export function PremiumNav() {
             aria-label="Marlowe Studio home"
             className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-light"
           >
-            <MarloweLogo tone="light" showSubtitle={false} />
+            <MarloweLogo tone="dark" showSubtitle={false} />
           </a>
 
           {/* Center Minimal Navigation */}
@@ -116,8 +116,8 @@ export function PremiumNav() {
                   aria-current={isActive ? "true" : undefined}
                   className={`relative px-3.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-colors ${
                     isActive
-                      ? "text-parchment"
-                      : "text-parchment/78 hover:text-parchment"
+                      ? "text-espresso"
+                      : "text-espresso/80 hover:text-espresso"
                   }`}
                 >
                   {link.label}
@@ -129,7 +129,7 @@ export function PremiumNav() {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
-                      className="absolute inset-x-3.5 bottom-0.5 h-[1.5px] bg-bronze-light"
+                      className="absolute inset-x-3.5 bottom-0.5 h-[1.5px] bg-bronze"
                     />
                   )}
                 </a>
@@ -141,7 +141,7 @@ export function PremiumNav() {
           <div className="flex items-center gap-3">
             <Link
               href="/funnel"
-              className="hidden items-center gap-2 rounded-[3px] bg-pure px-4 py-2.5 text-[13px] font-semibold text-espresso shadow-sm transition-colors hover:bg-bronze-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-light sm:inline-flex"
+              className="hidden items-center gap-2 rounded-[3px] bg-espresso px-4 py-2.5 text-[13px] font-semibold text-parchment transition-colors hover:bg-bronze-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-light sm:inline-flex"
             >
               Book a chair
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function PremiumNav() {
               aria-expanded={drawerOpen}
               aria-controls="marlowe-mobile-drawer"
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-parchment/22 bg-espresso/35 text-parchment backdrop-blur-sm transition-colors hover:border-bronze-light hover:text-bronze-light md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-espresso/25 bg-pure/60 text-espresso transition-colors hover:border-espresso md:hidden"
             >
               {drawerOpen ? (
                 <X className="h-4.5 w-4.5" aria-hidden="true" />
