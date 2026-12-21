@@ -15,10 +15,10 @@ import { useSafeReducedMotion } from "./premium-shell";
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "#about" },
-  { id: "menu", label: "Menu", href: "#menu" },
-  { id: "results", label: "Results", href: "#results" },
-  { id: "visit", label: "Visit", href: "#visit" },
+  { id: "studio", label: "Studio", href: "#studio" },
+  { id: "services", label: "Services", href: "#services" },
   { id: "stylists", label: "Stylists", href: "#stylists" },
+  { id: "book", label: "Contact", href: "#book" },
 ] as const;
 
 export function PremiumNav() {
@@ -36,7 +36,7 @@ export function PremiumNav() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+      setScrolled(window.scrollY > 56);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -60,7 +60,7 @@ export function PremiumNav() {
         }
       },
       {
-        rootMargin: "-32% 0px -52% 0px",
+        rootMargin: "-30% 0px -55% 0px",
         threshold: [0.1, 0.25, 0.5],
       }
     );
@@ -86,23 +86,23 @@ export function PremiumNav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-parchment/12 bg-espresso/95 backdrop-blur-md"
-            : "border-b border-parchment/10 bg-espresso/88 backdrop-blur-sm"
+            ? "border-b border-parchment/12 bg-espresso/92 backdrop-blur-md"
+            : "border-b border-transparent bg-gradient-to-b from-espresso/55 to-transparent"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[74px] sm:px-8 lg:px-10">
           {/* Brand Left */}
           <a
             href="#top"
             aria-label="Marlowe Studio home"
             className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-light"
           >
-            <MarloweLogo tone="light" showSubtitle />
+            <MarloweLogo tone="light" showSubtitle={false} />
           </a>
 
-          {/* Center Scrollspy Links */}
+          {/* Center Minimal Navigation */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-1 md:flex"
@@ -114,10 +114,10 @@ export function PremiumNav() {
                   key={link.id}
                   href={link.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative px-3.5 py-2 text-[13px] font-medium tracking-[0.02em] transition-colors ${
+                  className={`relative px-3.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-colors ${
                     isActive
                       ? "text-parchment"
-                      : "text-muted-inverse hover:text-parchment"
+                      : "text-parchment/78 hover:text-parchment"
                   }`}
                 >
                   {link.label}
@@ -129,7 +129,7 @@ export function PremiumNav() {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
-                      className="absolute inset-x-3.5 -bottom-[1px] h-[2px] bg-bronze-light"
+                      className="absolute inset-x-3.5 bottom-0.5 h-[1.5px] bg-bronze-light"
                     />
                   )}
                 </a>
@@ -137,11 +137,11 @@ export function PremiumNav() {
             })}
           </nav>
 
-          {/* Right CTA + Mobile Menu Trigger */}
+          {/* Right White CTA + Mobile Menu */}
           <div className="flex items-center gap-3">
             <Link
               href="/funnel"
-              className="hidden items-center gap-2 rounded-[4px] bg-pure px-4 py-2.5 text-[13px] font-semibold text-espresso transition-colors hover:bg-bronze-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-light sm:inline-flex"
+              className="hidden items-center gap-2 rounded-[3px] bg-pure px-4 py-2.5 text-[13px] font-semibold text-espresso shadow-sm transition-colors hover:bg-bronze-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze-light sm:inline-flex"
             >
               Book a chair
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -153,7 +153,7 @@ export function PremiumNav() {
               aria-expanded={drawerOpen}
               aria-controls="marlowe-mobile-drawer"
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-parchment/18 text-parchment transition-colors hover:border-bronze-light hover:text-bronze-light md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-parchment/22 bg-espresso/35 text-parchment backdrop-blur-sm transition-colors hover:border-bronze-light hover:text-bronze-light md:hidden"
             >
               {drawerOpen ? (
                 <X className="h-4.5 w-4.5" aria-hidden="true" />
@@ -164,15 +164,19 @@ export function PremiumNav() {
           </div>
         </div>
 
-        {/* 2px bronze scroll-progress hairline */}
+        {/* 2px bronze scroll-progress hairline (only visible when scrolled) */}
         <motion.div
           aria-hidden="true"
           style={
             prefersReduced
               ? { scaleX: 0 }
-              : { scaleX: hairlineScale, transformOrigin: "0% 50%" }
+              : {
+                  scaleX: hairlineScale,
+                  transformOrigin: "0% 50%",
+                  opacity: scrolled ? 1 : 0,
+                }
           }
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-bronze-light"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-bronze-light transition-opacity duration-300"
         />
       </header>
 
@@ -184,7 +188,7 @@ export function PremiumNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReduced ? 0 : 0.2 }}
-            className="fixed inset-0 z-40 bg-espresso/60 backdrop-blur-xs md:hidden"
+            className="fixed inset-0 z-40 bg-espresso/65 backdrop-blur-xs md:hidden"
             onClick={() => setDrawerOpen(false)}
           >
             <motion.aside
@@ -228,7 +232,7 @@ export function PremiumNav() {
                 <Link
                   href="/funnel"
                   onClick={() => setDrawerOpen(false)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-pure px-5 py-3.5 text-sm font-semibold text-espresso transition-colors hover:bg-bronze-soft"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-pure px-5 py-3.5 text-sm font-semibold text-espresso transition-colors hover:bg-bronze-soft"
                 >
                   Book a chair
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

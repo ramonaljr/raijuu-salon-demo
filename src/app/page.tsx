@@ -1,10 +1,16 @@
+import { BookingSplit } from "@/components/premium/booking-split";
+import { ClosingCta } from "@/components/premium/closing-cta";
+import { FaqSection } from "@/components/premium/faq-section";
 import { HeroChair } from "@/components/premium/hero-chair";
-import { LookbookFaq } from "@/components/premium/lookbook-faq";
+import { LookbookSection } from "@/components/premium/lookbook-section";
 import { MenuBuilder } from "@/components/premium/menu-builder";
 import { PremiumNav } from "@/components/premium/premium-nav";
 import { PremiumShell } from "@/components/premium/premium-shell";
-import { StudioPillars } from "@/components/premium/studio-pillars";
-import { VisitPan } from "@/components/premium/visit-pan";
+import { StudioManifesto } from "@/components/premium/studio-manifesto";
+import { StylistsSection } from "@/components/premium/stylists-section";
+import { TransformationsSection } from "@/components/premium/transformations-section";
+import { VisitTimeline } from "@/components/premium/visit-timeline";
+import { WhyMarlowe } from "@/components/premium/why-marlowe";
 import { SiteFooter } from "@/components/site-footer";
 
 export default function MarlowePremiumPage() {
@@ -13,10 +19,16 @@ export default function MarlowePremiumPage() {
       <PremiumNav />
       <main>
         <HeroChair />
+        <StudioManifesto />
         <MenuBuilder />
-        <StudioPillars />
-        <VisitPan />
-        <LookbookFaq />
+        <WhyMarlowe />
+        <TransformationsSection />
+        <StylistsSection />
+        <VisitTimeline />
+        <LookbookSection />
+        <FaqSection />
+        <BookingSplit />
+        <ClosingCta />
       </main>
       <SiteFooter tone="dark" />
     </PremiumShell>

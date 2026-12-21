@@ -6,23 +6,23 @@
   --color-parchment: #f7f5f0;
   --color-pure: #ffffff;
   --color-stone: #efece5;
-  --color-travertine: #e6ddd0;
-  --color-travertine-deep: #dad0c0;
+  --color-travertine: #e5d9ca;
+  --color-travertine-deep: #d7c9b6;
   --color-line: #dcd4c8;
   --color-line-strong: #c7bdb0;
 
-  --color-espresso: #1e1a16;
-  --color-espresso-elevated: #2a241e;
-  --color-espresso-card: #241f1a;
+  --color-espresso: #1f1c19;
+  --color-espresso-elevated: #2b2622;
+  --color-espresso-card: #26221e;
   --color-espresso-line: rgba(247, 245, 240, 0.14);
 
-  --color-bronze: #9f836a;
-  --color-bronze-hover: #886e56;
-  --color-bronze-light: #b89d84;
+  --color-bronze: #8f745b;
+  --color-bronze-hover: #7a614a;
+  --color-bronze-light: #c3a88d;
   --color-bronze-soft: #efe6dc;
-  --color-bronze-glow: rgba(159, 131, 106, 0.18);
+  --color-bronze-glow: rgba(143, 116, 91, 0.18);
 
-  --color-ink: #1e1a16;
+  --color-ink: #1f1c19;
   --color-muted-ink: #625a52;
   --color-muted-inverse: #b7aea4;
 
@@ -97,9 +97,35 @@ input[type="range"].marlowe-slider::-moz-range-thumb {
   box-shadow: 0 4px 14px rgba(30, 26, 22, 0.28);
 }
 
+/* Warm bronze infinite marquee strip below hero */
+@keyframes marlowe-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marlowe-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marlowe-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.marlowe-marquee:hover .marlowe-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .marlowe-marquee-track {
+    animation: none;
+    transform: none;
   }
 
   *,

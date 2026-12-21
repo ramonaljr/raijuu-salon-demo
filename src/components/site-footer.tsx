@@ -116,11 +116,12 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
                 {[
-                  { href: "/#menu", label: "Service Menu" },
-                  { href: "/#about", label: "Our Craft" },
+                  { href: "/#services", label: "Service Menu" },
+                  { href: "/#studio", label: "The Studio" },
+                  { href: "/#about", label: "Why Marlowe" },
                   { href: "/#results", label: "Transformations" },
-                  { href: "/#visit", label: "The Visit" },
                   { href: "/#stylists", label: "Stylists" },
+                  { href: "/#visit", label: "Your Visit" },
                   { href: "/#faq", label: "FAQ" },
                 ].map((item) => (
                   <li key={item.href}>

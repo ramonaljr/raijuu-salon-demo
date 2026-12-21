@@ -112,29 +112,32 @@ export function MenuBuilder() {
 
   return (
     <section
-      id="menu"
-      className="relative bg-parchment py-20 sm:py-28 lg:py-32"
+      id="services"
+      className="relative border-t border-travertine-deep bg-travertine py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="grid gap-6 border-b border-line pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 border-b border-espresso/14 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">
-              <span className="h-[1px] w-7 bg-bronze" aria-hidden="true" />
-              02 · Service Menu &amp; Chair Estimator
-            </p>
-            <h2 className="mt-4 text-balance text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-espresso">
-              One menu for every{" "}
-              <span className="font-serif text-[1.08em] font-normal italic text-bronze">
-                head of hair.
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso px-2 py-1 font-mono text-[10px] text-parchment">
+                03
+              </span>
+              <span className="bg-parchment/80 px-2.5 py-1 text-espresso">
+                Service menu
+              </span>
+            </div>
+            <h2 className="mt-5 text-balance text-[clamp(2rem,4.4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-espresso">
+              One menu for{" "}
+              <span className="font-serif text-[1.08em] font-normal italic text-bronze-hover">
+                every head of hair.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-muted-ink sm:text-[15px] lg:col-span-5 lg:justify-self-end">
-            Gender-neutral pricing built around time and craft. Pick a base
-            service, layer botanical add-ons, and choose your stylist to preview
-            your exact chair duration and total.
+          <p className="max-w-md text-sm leading-relaxed text-espresso/75 sm:text-[15px] lg:col-span-5 lg:justify-self-end">
+            Prices start from the time your service takes. Your stylist confirms
+            the final price at consultation, before a single snip.
           </p>
         </div>
 

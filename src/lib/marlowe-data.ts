@@ -9,7 +9,79 @@ export const MEDIA = {
   look2: `${BASE_PATH}/media/look-2.jpg`,
   look3: `${BASE_PATH}/media/look-3.jpg`,
   look4: `${BASE_PATH}/media/look-4.jpg`,
+  baBalayageBefore: `${BASE_PATH}/media/ba-balayage-before.jpg`,
+  baBalayageAfter: `${BASE_PATH}/media/ba-balayage-after.jpg`,
+  baCurlsBefore: `${BASE_PATH}/media/ba-curls-before.jpg`,
+  baCurlsAfter: `${BASE_PATH}/media/ba-curls-after.jpg`,
+  baFadeAfter: `${BASE_PATH}/media/ba-fade-after.jpg`,
 } as const;
+
+export const MARQUEE_ITEMS = [
+  "Balayage",
+  "Beard sculpts",
+  "Silk press",
+  "Colour correction",
+  "Hot towel shaves",
+  "Kids cuts",
+] as const;
+
+export interface StudioSpecialty {
+  id: string;
+  number: string;
+  label: string;
+  caption: string;
+  image: string;
+  imageAlt: string;
+  objectPosition?: string;
+}
+
+export const STUDIO_SPECIALTIES: StudioSpecialty[] = [
+  {
+    id: "spec-fade",
+    number: "01",
+    label: "Skin fade",
+    caption: "Razor-clean blends shaped to bone structure.",
+    image: MEDIA.baFadeAfter,
+    imageAlt: "Finished crisp skin fade and beard portrait in arched salon chair",
+    objectPosition: "object-top",
+  },
+  {
+    id: "spec-curls",
+    number: "02",
+    label: "Curls",
+    caption: "Dry-sculpted 2C–4C shape that air-dries effortlessly.",
+    image: MEDIA.baCurlsAfter,
+    imageAlt: "Defined curly reshape with soft fringe inside Marlowe Studio",
+    objectPosition: "object-top",
+  },
+  {
+    id: "spec-balayage",
+    number: "03",
+    label: "Balayage",
+    caption: "Hand-painted colour that grows out softly.",
+    image: MEDIA.baBalayageAfter,
+    imageAlt: "Sunlit soft blonde balayage waves inside arched travertine studio",
+    objectPosition: "object-[58%_25%]",
+  },
+  {
+    id: "spec-beard",
+    number: "04",
+    label: "Beard",
+    caption: "Scissor balance, hot towel steam, and straight-razor detail.",
+    image: MEDIA.look4,
+    imageAlt: "Close-up scissor detailing and beard sculpt",
+    objectPosition: "object-center",
+  },
+  {
+    id: "spec-layers",
+    number: "05",
+    label: "Long layers",
+    caption: "Fluid movement cut to your natural fall line.",
+    image: MEDIA.styleCut,
+    imageAlt: "Precision shears cutting sleek long dark layers",
+    objectPosition: "object-top",
+  },
+];
 
 export const BRAND = {
   name: "Marlowe Studio",
@@ -321,126 +393,145 @@ export function estimateChairBooking(
 export interface StudioPillar {
   id: string;
   number: string;
+  countLabel: string;
   title: string;
-  kicker: string;
   description: string;
-  detail: string;
+  tags: string[];
   image: string;
   imageAlt: string;
 }
 
 export const STUDIO_PILLARS: StudioPillar[] = [
   {
-    id: "tailored-texture",
+    id: "consultation-first",
     number: "01",
-    title: "Tailored to texture",
-    kicker: "Cut by growth pattern",
+    countLabel: "01 / 04",
+    title: "Consultation first",
     description:
-      "We read cowlicks, crown density, and natural wave before picking up a shear—so your shape looks intentional on week six, not just day one.",
-    detail: "Wet + dry finishing included",
-    image: MEDIA.styleCut,
-    imageAlt: "Close-up of precision steel shears cutting sleek dark hair",
+      "Every visit starts with ten unhurried minutes at the mirror. We agree on the look, the time and the price before we begin.",
+    tags: ["Face shape", "Texture check", "Clear pricing"],
+    image: MEDIA.look3,
+    imageAlt: "Stylist and client during a warm chair consultation",
   },
   {
     id: "every-hair-type",
     number: "02",
+    countLabel: "02 / 04",
     title: "Every hair type, every person",
-    kicker: "Gender-neutral hourly pricing",
     description:
-      "Straight glass bobs, 3C shags, coily tapers, and soft skin fades sit on the same transparent menu. You pay for time and craft—never arbitrary labels.",
-    detail: "1A through 4C certified team",
+      "Fades, coils, fine straight hair or thick curls. Our barbers and colourists train across every texture, so nobody is turned away.",
+    tags: ["Barbers", "Colourists", "Curl specialists"],
     image: MEDIA.look2,
-    imageAlt: "Editorial studio portrait showcasing natural textured curls",
+    imageAlt: "Editorial portrait celebrating natural textured curls",
   },
   {
-    id: "low-tox-colour",
+    id: "products-we-trust",
     number: "03",
-    title: "Low-tox colour & botanicals",
-    kicker: "Products we trust",
+    countLabel: "03 / 04",
+    title: "Products we trust",
     description:
-      "Every bowl is mixed with ammonia-free pigments, plant-derived bond builders, and refillable apothecary washes free from harsh sulfates and synthetic perfume.",
-    detail: "Zero-ammonia Italian colour bar",
+      "Professional, low tox colour and care, matched to your hair and explained so you can keep it looking good at home.",
+    tags: ["Low tox", "Salon grade", "Cruelty free"],
     image: MEDIA.studioCare,
-    imageAlt: "Relaxing botanical scalp wash ritual in dark studio basin",
+    imageAlt: "Botanical scalp wash and conditioning ritual at the studio basin",
   },
   {
-    id: "formula-card",
+    id: "calm-open-studio",
     number: "04",
-    title: "Formula card saved for life",
-    kicker: "Effortless continuity",
+    countLabel: "04 / 04",
+    title: "A calm, open studio",
     description:
-      "Your exact toner ratios, processing minutes, guard numbers, and preferred finish live inside your client profile—ready for your next visit with any Marlowe stylist.",
-    detail: "Synced with automated 6-week reminders",
-    image: MEDIA.look3,
-    imageAlt: "Stylist and smiling client reviewing custom colour plan",
+      "Natural light, good music and no rush. One open floor where everyone books by the service, never by who they are.",
+    tags: ["Open floor", "Walk ins", "Free coffee"],
+    image: MEDIA.heroStudio,
+    imageAlt: "Bright open Marlowe Studio floor with stylist working at the mirror",
   },
 ];
 
 export interface TransformationCase {
   id: string;
-  label: string;
+  number: string;
+  tabLabel: string;
   title: string;
+  summary: string;
+  service: string;
   stylist: string;
   duration: string;
   priceUsd: number;
   formulaNote: string;
-  beforeLabel: string;
+  beforeLabel?: string;
   afterLabel: string;
-  beforeFilter: string;
-  afterFilter: string;
-  image: string;
-  imageAlt: string;
+  beforeImage?: string;
+  afterImage: string;
+  beforeAlt?: string;
+  afterAlt: string;
   serviceId: string;
+  funnelService: string;
 }
 
 export const TRANSFORMATIONS: TransformationCase[] = [
   {
-    id: "copper-balayage",
-    label: "Balayage & Gloss",
-    title: "Dimensional Copper Balayage",
-    stylist: "Nadia Bennett",
-    duration: "2 hr 20 min",
-    priceUsd: 295,
-    formulaNote: "Soft clay lightener ribbons + warm apricot-bronze gloss (20 min).",
-    beforeLabel: "Faded brass · Pre-gloss",
-    afterLabel: "After · Gloss & waves",
-    beforeFilter: "saturate(0.32) brightness(0.86) contrast(0.92)",
-    afterFilter: "saturate(1.18) brightness(1.03) contrast(1.05)",
-    image: MEDIA.styleColour,
-    imageAlt: "Dimensional copper-caramel balayage waves after gloss treatment",
+    id: "balayage",
+    number: "01",
+    tabLabel: "Brunette to soft blonde",
+    title: "Sunlit ribbon balayage",
+    summary:
+      "Flat grown-out brunette lifted with hand-painted clay lightener and finished with a sheer honey-beige gloss for effortless grow-out.",
+    service: "Balayage and gloss",
+    stylist: "Nadia Bennett, master colourist",
+    duration: "140 min",
+    priceUsd: 240,
+    formulaNote:
+      "Hand-painted micro-ribbons, bond builder in bowl, cool-neutral gloss toner, and loose brushed waves.",
+    beforeLabel: "Before",
+    afterLabel: "After",
+    beforeImage: MEDIA.baBalayageBefore,
+    afterImage: MEDIA.baBalayageAfter,
+    beforeAlt: "Client in studio chair before balayage colour service",
+    afterAlt: "Same client with dimensional soft blonde balayage waves after service",
     serviceId: "balayage-gloss",
+    funnelService: "colour",
   },
   {
-    id: "crop-skin-fade",
-    label: "Grooming",
-    title: "Textured Crop & Skin Fade",
-    stylist: "Mateo Ruiz",
-    duration: "45 min",
-    priceUsd: 78,
-    formulaNote: "Scissor point-cut crown, 0.5–2 taper blend, matte clay finish.",
-    beforeLabel: "Unbalanced 6-wk grow-out",
-    afterLabel: "After · Precision blend",
-    beforeFilter: "saturate(0.42) brightness(0.88) sepia(0.14)",
-    afterFilter: "saturate(1.06) brightness(1.02) contrast(1.08)",
-    image: MEDIA.look4,
-    imageAlt: "Sharp scissor beard trim and textured fade grooming result",
-    serviceId: "crop-skin-fade",
-  },
-  {
-    id: "curly-shag-gloss",
-    label: "Texture & Colour",
-    title: "Curly Shag & Gloss",
-    stylist: "Imani Brooks",
-    duration: "1 hr 35 min",
-    priceUsd: 195,
-    formulaNote: "Dry curl-by-curl carving + rosemary hydration steam + clear veil gloss.",
-    beforeLabel: "Dry ends · Pre-hydration",
-    afterLabel: "After · Defined shine",
-    beforeFilter: "saturate(0.38) brightness(0.86) contrast(0.9)",
-    afterFilter: "saturate(1.14) brightness(1.04) contrast(1.06)",
-    image: MEDIA.look2,
-    imageAlt: "Defined natural curls with radiant shine after dry sculpt",
+    id: "curls",
+    number: "02",
+    tabLabel: "Curl reshape",
+    title: "Sculpted shape & soft fringe",
+    summary:
+      "Stretched, uneven lengths dry-carved curl by curl into balanced volume with a wispy, face-framing curly fringe.",
+    service: "Curly & coily dry sculpt",
+    stylist: "Imani Brooks, texture specialist",
+    duration: "75 min",
+    priceUsd: 140,
+    formulaNote:
+      "Dry pattern mapping, botanical hydration cleanse, tension-balanced detangling, and diffused finish.",
+    beforeLabel: "Before",
+    afterLabel: "After",
+    beforeImage: MEDIA.baCurlsBefore,
+    afterImage: MEDIA.baCurlsAfter,
+    beforeAlt: "Client in studio chair with relaxed curls before reshape",
+    afterAlt: "Same client with defined curls and shaped curly fringe after service",
     serviceId: "curly-dry-cut",
+    funnelService: "cuts",
+  },
+  {
+    id: "fade",
+    number: "03",
+    tabLabel: "Skin fade & beard",
+    title: "From overgrown to sharp",
+    summary:
+      "A low skin fade blended cleanly into textured length on top, paired with a razor-defined beard sculpted to match the jawline.",
+    service: "Skin fade and beard sculpt",
+    stylist: "Mateo Ruiz, senior barber",
+    duration: "45 min",
+    priceUsd: 65,
+    formulaNote:
+      "0.5–2 taper transition, scissor-over-comb crown texture, eucalyptus hot towel, and matte clay finish.",
+    afterLabel: "Studio finish",
+    afterImage: MEDIA.baFadeAfter,
+    afterAlt: "Finished skin fade and sculpted beard portrait in arched studio chair",
+    serviceId: "crop-skin-fade",
+    funnelService: "grooming",
   },
 ];
 
@@ -461,48 +552,48 @@ export interface VisitStep {
 
 export const VISIT_STEPS: VisitStep[] = [
   {
-    id: "book",
+    id: "mirror-consultation",
     number: "01",
-    title: "Book",
-    duration: "2 min",
-    description:
-      "Pick your service, add-ons, and stylist online—or answer our 4-step chair matcher to lock the exact time block you need.",
-    comfortNote: "Instant SMS confirmation",
-    image: MEDIA.heroStudio,
-    imageAlt: "Warm architectural interior of Marlowe Studio",
-  },
-  {
-    id: "consult",
-    number: "02",
-    title: "Consult",
+    title: "Mirror Consultation",
     duration: "10 min",
     description:
-      "Espresso or iced matcha in hand, we review inspo photos, hair history, and maintenance cadence before a single strand is touched.",
-    comfortNote: "Upfront price verified first",
+      "Espresso or iced matcha in hand, we review inspo photos, growth pattern, hair history, and maintenance cadence before a single strand is touched.",
+    comfortNote: "Exact time & price agreed upfront",
     image: MEDIA.look3,
-    imageAlt: "Stylist smiling with client during a chair consultation",
+    imageAlt: "Stylist smiling with client during a mirror consultation",
   },
   {
-    id: "create",
-    number: "03",
-    title: "Create",
-    duration: "45–180 min",
+    id: "precision-geometry",
+    number: "02",
+    title: "Precision Geometry",
+    duration: "45–120 min",
     description:
-      "Unhurried cutting, hand-painted colour, and warm eucalyptus head-spa rinsing inside our acoustic-softened daylight stations.",
-    comfortNote: "Quiet-chair option available",
+      "Unhurried wet-and-dry shaping, curl-by-curl carving, razor-clean tapers, or hand-painted ribbon placement inside daylight stations.",
+    comfortNote: "Quiet-chair option always available",
+    image: MEDIA.styleCut,
+    imageAlt: "Precision shears detailing sleek hair layers",
+  },
+  {
+    id: "botanical-wash",
+    number: "03",
+    title: "Botanical Wash & Gloss",
+    duration: "20 min",
+    description:
+      "Warm eucalyptus towel steam, tension-release scalp massage, and low-tox ammonia-free glossing or bond-repair lipid conditioning.",
+    comfortNote: "Zero harsh sulfates or ammonia",
     image: MEDIA.studioCare,
     imageAlt: "Eyes-closed scalp wash and botanical conditioning ritual",
   },
   {
-    id: "formula-rebook",
+    id: "final-mirror",
     number: "04",
-    title: "Formula & Rebook",
-    duration: "5 min",
+    title: "Final Mirror & Care Plan",
+    duration: "10 min",
     description:
-      "We record your exact gloss formula and finishing routine in your permanent profile, then offer a gentle 6-week reminder text.",
-    comfortNote: "Zero-pressure rebooking",
-    image: MEDIA.styleColour,
-    imageAlt: "Finished glossy dimensional waves styled naturally",
+      "Finished style checked from every angle. Your exact pigment formula, guard numbers, and home care notes are saved to your profile for next time.",
+    comfortNote: "Formula card saved for life",
+    image: MEDIA.baBalayageAfter,
+    imageAlt: "Finished sunlit dimensional waves styled naturally in studio",
   },
 ];
 
@@ -513,6 +604,8 @@ export interface LookbookPortrait {
   textureNote: string;
   image: string;
   tiltDeg: number;
+  offsetY: number;
+  objectPosition?: string;
 }
 
 export const LOOKBOOK_PORTRAITS: LookbookPortrait[] = [
@@ -522,39 +615,49 @@ export const LOOKBOOK_PORTRAITS: LookbookPortrait[] = [
     stylist: "Claire Marlowe",
     textureNote: "Fine–Medium · Dry cut",
     image: MEDIA.look1,
-    tiltDeg: -4,
+    tiltDeg: -5,
+    offsetY: 22,
+    objectPosition: "object-top",
   },
   {
     id: "lb-2",
-    cutLabel: "Silk Trim & Layers",
-    stylist: "Claire Marlowe",
-    textureNote: "1B–2A · Glass finish",
-    image: MEDIA.styleCut,
-    tiltDeg: -2,
+    cutLabel: "Curl Reshape & Fringe",
+    stylist: "Imani Brooks",
+    textureNote: "2C–3C · Dry sculpt",
+    image: MEDIA.baCurlsAfter,
+    tiltDeg: -2.5,
+    offsetY: 8,
+    objectPosition: "object-top",
   },
   {
     id: "lb-3",
-    cutLabel: "Copper Balayage",
+    cutLabel: "Soft Blonde Balayage",
     stylist: "Nadia Bennett",
     textureNote: "Hand-painted + Gloss",
-    image: MEDIA.styleColour,
+    image: MEDIA.baBalayageAfter,
     tiltDeg: 0,
+    offsetY: -8,
+    objectPosition: "object-[56%_22%]",
   },
   {
     id: "lb-4",
-    cutLabel: "Natural Curl Sculpt",
-    stylist: "Imani Brooks",
-    textureNote: "3B–4A · Diffused",
-    image: MEDIA.look2,
-    tiltDeg: 2,
+    cutLabel: "Skin Fade & Beard",
+    stylist: "Mateo Ruiz",
+    textureNote: "Low fade · Hot towel",
+    image: MEDIA.baFadeAfter,
+    tiltDeg: 2.5,
+    offsetY: 8,
+    objectPosition: "object-top",
   },
   {
     id: "lb-5",
-    cutLabel: "Taper & Beard Detail",
-    stylist: "Mateo Ruiz",
-    textureNote: "Scissor blend + Steam",
-    image: MEDIA.look4,
-    tiltDeg: 4,
+    cutLabel: "Textured Natural Coils",
+    stylist: "Imani Brooks",
+    textureNote: "3C–4C · Hydration set",
+    image: MEDIA.look2,
+    tiltDeg: 5,
+    offsetY: 22,
+    objectPosition: "object-top",
   },
 ];
 
