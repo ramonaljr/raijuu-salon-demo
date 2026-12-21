@@ -68,8 +68,8 @@ export function StudioManifesto() {
         >
           <div className="lg:col-span-8">
             {/* Scissor 02 Badge */}
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-espresso px-2 py-1 font-mono text-[10px] text-parchment">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso px-2 py-1 font-mono text-[12px] text-parchment">
                 02
               </span>
               <span className="bg-stone px-2.5 py-1 text-espresso">
@@ -101,7 +101,7 @@ export function StudioManifesto() {
                   />
                 ))}
               </div>
-              <span className="font-mono text-[11px] text-muted-ink tabular-nums">
+              <span className="font-mono text-[12px] text-muted-ink tabular-nums">
                 {BRAND.rating} from {BRAND.reviewCount}+ demo reviews
               </span>
             </div>
@@ -170,7 +170,7 @@ export function StudioManifesto() {
                 {/* Active Expanded Caption */}
                 {isExpanded ? (
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <span className="font-mono text-[10px] tracking-[0.14em] text-bronze-light">
+                    <span className="font-mono text-[12px] tracking-[0.14em] text-bronze-light">
                       • {spec.number}
                     </span>
                     <p className="mt-1 font-sans text-xl font-semibold tracking-[-0.02em] text-parchment sm:text-2xl">
@@ -185,7 +185,7 @@ export function StudioManifesto() {
                   <div className="absolute inset-0 flex items-end p-4 sm:justify-center sm:pb-6">
                     <span className="flex items-center gap-2 text-base font-medium tracking-[-0.01em] text-parchment sm:[writing-mode:vertical-rl] sm:rotate-180 sm:text-[22px]">
                       <span>{spec.label}</span>
-                      <span className="font-mono text-[10px] tracking-[0.12em] text-parchment/70">
+                      <span className="font-mono text-[12px] tracking-[0.12em] text-parchment/70">
                         {spec.number}
                       </span>
                     </span>

@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import {
-  Instrument_Serif,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import { DemoSwitcher } from "@/components/demo-switcher";
+import { PageMotion } from "@/components/page-motion";
 import { BRAND } from "@/lib/marlowe-data";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -20,13 +16,6 @@ const instrumentSerif = Instrument_Serif({
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-serif",
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -47,10 +36,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable}`}
+      className={`${hankenGrotesk.variable} ${instrumentSerif.variable}`}
     >
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         {children}
+        <PageMotion />
         <DemoSwitcher />
       </body>
     </html>

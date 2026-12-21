@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { HeadlineReveal } from "@/components/premium/headline-reveal";
 import { MARQUEE_ITEMS, MEDIA } from "@/lib/marlowe-data";
 import { ScrollcraftMagnet } from "./scrollcraft-primitives";
 import { useSafeReducedMotion } from "./premium-shell";
@@ -64,8 +65,8 @@ export function HeroChair() {
           {/* Main Left Editorial Block */}
           <div className="my-auto max-w-xl py-10 sm:py-14">
             {/* Scissor 01 Eyebrow Pill */}
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-espresso/85 px-2 py-1 font-mono text-[10px] text-parchment backdrop-blur-sm">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso/85 px-2 py-1 font-mono text-[12px] text-parchment backdrop-blur-sm">
                 01
               </span>
               <span className="bg-parchment/20 px-2.5 py-1 text-parchment backdrop-blur-sm">
@@ -73,20 +74,19 @@ export function HeroChair() {
               </span>
             </div>
 
-            <motion.h1
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReduced ? 0 : 0.72,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-5 text-balance font-sans text-[clamp(3rem,7.2vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.035em] text-parchment"
-            >
-              The art of{" "}
+            <h1 className="mt-5 font-sans text-[clamp(3.25rem,7.8vw,7rem)] font-medium leading-[0.94] tracking-[-0.045em] text-parchment">
+              <HeadlineReveal text="The art of" y={50} blur={10} stagger={0.09} duration={0.95} />{" "}
               <span className="font-serif text-[1.06em] font-normal italic tracking-[-0.015em] text-parchment">
-                great hair.
+                <HeadlineReveal
+                  text="great hair."
+                  y={50}
+                  blur={10}
+                  stagger={0.09}
+                  duration={0.95}
+                  delay={0.27}
+                />
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
@@ -156,13 +156,13 @@ export function HeroChair() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-medium tracking-[0.04em] text-parchment/72">
+                <p className="text-[12px] font-medium tracking-[0.04em] text-parchment/72">
                   Most booked this week
                 </p>
                 <p className="mt-0.5 text-[15px] font-semibold leading-tight text-parchment">
                   Skin fade and beard
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-parchment/78 tabular-nums">
+                <p className="mt-1 font-mono text-[12px] text-parchment/78 tabular-nums">
                   45 min, from $65
                 </p>
               </div>

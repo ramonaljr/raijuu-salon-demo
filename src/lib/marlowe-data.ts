@@ -89,7 +89,7 @@ export const BRAND = {
   tagline: "The Art of Great Hair.",
   subtitle: "Hair, Colour & Grooming Studio",
   description:
-    "Precision dry cutting, lived-in dimensional colour, and calm botanical rituals across Williamsburg & Austin — built around your texture, schedule, and grow-out.",
+    "Precision dry cutting, lived-in dimensional colour, and calm botanical rituals across Williamsburg & Austin, built around your texture, schedule, and grow-out.",
   city: "Williamsburg & Austin",
   address: "118 Wythe Ave, Suite 2B, Brooklyn, NY 11249",
   secondaryAddress: "1704 E. Cesar Chavez St, Austin, TX 78702",
@@ -181,7 +181,7 @@ export const SALON_SERVICES: SalonService[] = [
     durationMin: 150,
     priceUsd: 295,
     description:
-      "Root-to-end tonal transformation—rich espresso, sunlit copper, or luminous blonde—formulated with bond-protecting lipids.",
+      "Root-to-end tonal transformation, rich espresso, sunlit copper, or luminous blonde, formulated with bond-protecting lipids.",
     image: MEDIA.look1,
     funnelValue: "colour",
   },
@@ -681,7 +681,7 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     stylist: "Nadia Bennett",
     rating: 5,
     quote:
-      "Ten weeks later my copper ribbons still look intentionally lived-in. Best chair consultation I have ever sat through—zero rushed energy and no surprise add-ons at checkout.",
+      "Ten weeks later my copper ribbons still look intentionally lived-in. Best chair consultation I have ever sat through, zero rushed energy and no surprise add-ons at checkout.",
     location: "Williamsburg",
   },
   {
@@ -742,7 +742,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-texture",
     question: "Do you specialize in curly, coily, and fine hair?",
     answer:
-      "Yes—every Marlowe stylist is trained in texture-aware shaping, and Imani leads dedicated 2C–4C dry sculpting blocks. All pricing is gender-neutral and based purely on chair time and craft.",
+      "Yes, every Marlowe stylist is trained in texture-aware shaping, and Imani leads dedicated 2C–4C dry sculpting blocks. All pricing is gender-neutral and based purely on chair time and craft.",
   },
   {
     id: "faq-formula",
@@ -760,7 +760,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-demo",
     question: "Is Marlowe Studio a real salon?",
     answer:
-      "No—Marlowe Studio is a fictional concept showcase demonstrating a full-stack salon site, interactive chair estimator, consultation funnel, and GoHighLevel-style CRM pipeline. No real cards are charged and no real SMS messages are sent.",
+      "No, Marlowe Studio is a fictional concept showcase demonstrating a full-stack salon site, interactive chair estimator, consultation funnel, and GoHighLevel-style CRM pipeline. No real cards are charged and no real SMS messages are sent.",
   },
 ];
 
@@ -1058,7 +1058,7 @@ export function buildWebhookPayload(params: {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                            SALON GHL CRM DATA                              */
+/*                            SALON CRM DATA                              */
 /* -------------------------------------------------------------------------- */
 
 export type CrmStageId =
@@ -1149,7 +1149,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "m-1",
         sender: "client",
-        text: "Saw Nadia's copper balayage reel — do you have anything Saturday morning?",
+        text: "Saw Nadia's copper balayage reel. Do you have anything Saturday morning?",
         time: "10:12 AM",
       },
       {
@@ -1217,7 +1217,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "m-6",
         sender: "ai",
-        text: "Marlowe uses amino-botanical smoothing (14-wk hold, zero harsh fumes). Matched you with Imani Thu 1:00 PM — want us to send the $90 deposit hold?",
+        text: "Marlowe uses amino-botanical smoothing (14-wk hold, zero harsh fumes). Matched you with Imani Thu 1:00 PM. Want us to send the $90 deposit hold?",
         time: "9:55 AM",
       },
     ],

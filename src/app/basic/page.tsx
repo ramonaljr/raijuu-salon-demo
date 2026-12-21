@@ -58,7 +58,7 @@ export default function BasicSalonPage() {
         <section className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-[4px] border border-line bg-stone px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-espresso">
+              <span className="inline-flex items-center gap-2 rounded-[4px] border border-line bg-stone px-3.5 py-1.5 font-mono text-[12px] uppercase tracking-[0.14em] text-espresso">
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-bronze"
                   aria-hidden="true"
@@ -129,7 +129,7 @@ export default function BasicSalonPage() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-bronze">
                   Service Menu
                 </p>
                 <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-espresso sm:text-4xl">
@@ -171,7 +171,7 @@ export default function BasicSalonPage() {
                           <p className="mt-1 text-sm leading-relaxed text-muted-ink">
                             {item.description}
                           </p>
-                          <p className="mt-1.5 font-mono text-[11px] text-bronze">
+                          <p className="mt-1.5 font-mono text-[12px] text-bronze">
                             {formatMinutes(item.durationMin)}
                           </p>
                         </li>
@@ -191,7 +191,7 @@ export default function BasicSalonPage() {
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-bronze">
                 Your Visit
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-espresso sm:text-4xl">
@@ -214,7 +214,7 @@ export default function BasicSalonPage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-ink">
                     {step.description}
                   </p>
-                  <p className="mt-4 font-mono text-[11px] text-bronze">
+                  <p className="mt-4 font-mono text-[12px] text-bronze">
                     {step.duration} · {step.comfortNote}
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export default function BasicSalonPage() {
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-bronze">
                 Client Notes
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-espresso sm:text-4xl">
@@ -264,7 +264,7 @@ export default function BasicSalonPage() {
                       <p className="text-sm font-semibold text-espresso">
                         {review.name}
                       </p>
-                      <p className="font-mono text-[11px] text-muted-ink">
+                      <p className="font-mono text-[12px] text-muted-ink">
                         {review.service} · {review.location}
                       </p>
                     </div>
@@ -279,7 +279,7 @@ export default function BasicSalonPage() {
         <section id="book" className="border-t border-line bg-pure py-16 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-bronze">
                 Book a Chair
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-espresso sm:text-4xl">

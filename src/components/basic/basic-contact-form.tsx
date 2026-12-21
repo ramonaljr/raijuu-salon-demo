@@ -54,7 +54,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-salon-name"
-            className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-espresso"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.12em] text-espresso"
           >
             Full name
           </label>
@@ -71,7 +71,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-salon-phone"
-            className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-espresso"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.12em] text-espresso"
           >
             Phone number
           </label>
@@ -91,7 +91,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-salon-service"
-            className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-espresso"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.12em] text-espresso"
           >
             Service interest
           </label>
@@ -112,7 +112,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-salon-studio"
-            className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-espresso"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.12em] text-espresso"
           >
             Preferred studio
           </label>
@@ -136,7 +136,7 @@ export function BasicContactForm() {
         <ArrowRight className="h-4 w-4 text-bronze-light" aria-hidden="true" />
       </button>
 
-      <p className="font-mono text-[11px] text-muted-ink">
+      <p className="font-mono text-[12px] text-muted-ink">
         Static brochure demo form · No real appointment is booked.
       </p>
     </form>

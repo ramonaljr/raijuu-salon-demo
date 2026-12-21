@@ -119,8 +119,8 @@ export function MenuBuilder() {
         {/* Section Header */}
         <div className="grid gap-6 border-b border-espresso/14 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-espresso px-2 py-1 font-mono text-[10px] text-parchment">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso px-2 py-1 font-mono text-[12px] text-parchment">
                 03
               </span>
               <span className="bg-parchment/80 px-2.5 py-1 text-espresso">
@@ -148,10 +148,10 @@ export function MenuBuilder() {
             {/* Step 1: Category Tabs */}
             <div>
               <div className="mb-4 flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-ink">
+                <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-ink">
                   1 · Choose Category
                 </span>
-                <span className="font-mono text-[11px] text-bronze">
+                <span className="font-mono text-[12px] text-bronze">
                   {servicesInCategory.length} options
                 </span>
               </div>
@@ -233,7 +233,7 @@ export function MenuBuilder() {
                               {service.title}
                             </span>
                             {service.popular && (
-                              <span className="inline-flex items-center gap-1 rounded-[3px] bg-espresso px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-bronze-light">
+                              <span className="inline-flex items-center gap-1 rounded-[3px] bg-espresso px-2 py-0.5 font-mono text-[12px] uppercase tracking-[0.12em] text-bronze-light">
                                 <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
                                 Popular
                               </span>
@@ -242,7 +242,7 @@ export function MenuBuilder() {
                           <p className="mt-1.5 text-sm leading-relaxed text-muted-ink">
                             {service.description}
                           </p>
-                          <div className="mt-2.5 flex items-center gap-4 font-mono text-[11px] text-muted-ink tabular-nums">
+                          <div className="mt-2.5 flex items-center gap-4 font-mono text-[12px] text-muted-ink tabular-nums">
                             <span className="inline-flex items-center gap-1">
                               <Clock className="h-3.5 w-3.5 text-bronze" aria-hidden="true" />
                               {service.durationMin} min
@@ -274,10 +274,10 @@ export function MenuBuilder() {
             {/* Step 2: Interactive Add-On Checkboxes */}
             <div>
               <div className="mb-4 flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-ink">
+                <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-ink">
                   2 · Layer Chair Rituals (Optional)
                 </span>
-                <span className="font-mono text-[11px] text-muted-ink">
+                <span className="font-mono text-[12px] text-muted-ink">
                   {selectedAddonIds.length} added
                 </span>
               </div>
@@ -325,7 +325,7 @@ export function MenuBuilder() {
                         </p>
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-2.5 font-mono text-[11px] tabular-nums">
+                      <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-2.5 font-mono text-[12px] tabular-nums">
                         <span className="font-semibold text-espresso">
                           +${addon.priceUsd}
                         </span>
@@ -342,10 +342,10 @@ export function MenuBuilder() {
             {/* Step 3: Senior Stylist Selector Pills */}
             <div>
               <div className="mb-4 flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-ink">
+                <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-ink">
                   3 · Select Stylist Tier
                 </span>
-                <span className="font-mono text-[11px] text-bronze">
+                <span className="font-mono text-[12px] text-bronze">
                   {selectedStylist.tierLabel}
                 </span>
               </div>
@@ -383,7 +383,7 @@ export function MenuBuilder() {
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                        className={`shrink-0 font-mono text-[12px] uppercase tracking-[0.1em] ${
                           isActive ? "text-parchment/80" : "text-muted-ink"
                         }`}
                       >
@@ -402,10 +402,10 @@ export function MenuBuilder() {
           <aside className="lg:sticky lg:top-24 lg:col-span-5">
             <div className="marlowe-grid-dark overflow-hidden rounded-[4px] border border-espresso bg-espresso p-6 text-parchment shadow-[0_24px_60px_rgba(30,26,22,0.18)] sm:p-8">
               <div className="flex items-center justify-between border-b border-parchment/14 pb-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-light">
+                <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-bronze-light">
                   Estimated Chair Plan
                 </p>
-                <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-parchment/15 bg-espresso-elevated px-2.5 py-1 font-mono text-[11px] text-parchment tabular-nums">
+                <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-parchment/15 bg-espresso-elevated px-2.5 py-1 font-mono text-[12px] text-parchment tabular-nums">
                   <CalendarClock className="h-3.5 w-3.5 text-bronze-light" aria-hidden="true" />
                   {estimate.durationLabel}
                 </span>
@@ -429,7 +429,7 @@ export function MenuBuilder() {
                 </div>
 
                 <div className="text-right">
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-muted-inverse">
+                  <p className="text-[12px] uppercase tracking-[0.14em] text-muted-inverse">
                     Hold Deposit
                   </p>
                   <p className="mt-1 font-mono text-lg font-medium text-bronze-light tabular-nums">
@@ -445,7 +445,7 @@ export function MenuBuilder() {
                     <p className="font-medium text-parchment">
                       {selectedService.title}
                     </p>
-                    <p className="font-mono text-[11px] text-muted-inverse tabular-nums">
+                    <p className="font-mono text-[12px] text-muted-inverse tabular-nums">
                       {selectedService.category} · {selectedService.durationMin} min
                     </p>
                   </div>
@@ -472,7 +472,7 @@ export function MenuBuilder() {
                   >
                     <span>
                       {addon.title}{" "}
-                      <span className="font-mono text-[11px] text-muted-inverse">
+                      <span className="font-mono text-[12px] text-muted-inverse">
                         (+{addon.durationMin}m)
                       </span>
                     </span>
@@ -494,7 +494,7 @@ export function MenuBuilder() {
                   <p className="truncate text-xs font-semibold text-parchment">
                     With {selectedStylist.name}
                   </p>
-                  <p className="truncate text-[11px] text-muted-inverse">
+                  <p className="truncate text-[12px] text-muted-inverse">
                     {selectedStylist.availability}
                   </p>
                 </div>
@@ -514,7 +514,7 @@ export function MenuBuilder() {
                 </ScrollcraftMagnet>
               </div>
 
-              <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-inverse">
+              <p className="mt-4 text-center text-[12px] leading-relaxed text-muted-inverse">
                 25% deposit applied to your final bill · Free SMS reschedule up
                 to 24 hrs prior. Formula card saved for life.
               </p>

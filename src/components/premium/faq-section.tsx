@@ -19,8 +19,8 @@ export function FaqSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Sticky Left Heading */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-espresso px-2 py-1 font-mono text-[10px] text-parchment">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso px-2 py-1 font-mono text-[12px] text-parchment">
                 09
               </span>
               <span className="bg-stone px-2.5 py-1 text-espresso">FAQ</span>

@@ -15,8 +15,8 @@ export function StylistsSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Sticky Left Editorial Heading */}
           <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-espresso px-2 py-1 font-mono text-[10px] text-parchment">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso px-2 py-1 font-mono text-[12px] text-parchment">
                 06
               </span>
               <span className="bg-parchment/85 px-2.5 py-1 text-espresso">
@@ -61,7 +61,7 @@ export function StylistsSection() {
                         alt={`${stylist.name}, ${stylist.role}`}
                         className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                       />
-                      <span className="absolute left-3 top-3 rounded-[2px] bg-pure/95 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-xs backdrop-blur-sm">
+                      <span className="absolute left-3 top-3 rounded-[2px] bg-pure/95 px-2.5 py-1 text-[12px] font-medium text-espresso shadow-xs backdrop-blur-sm">
                         {stylist.role}
                       </span>
                     </div>
@@ -75,7 +75,7 @@ export function StylistsSection() {
                           {stylist.specialty}
                         </p>
                       </div>
-                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-espresso/60">
+                      <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.12em] text-espresso/60">
                         {stylist.availability.split(" · ")[0]}
                       </span>
                     </div>
@@ -98,12 +98,12 @@ export function StylistsSection() {
                   />
                 ))}
               </div>
-              <span className="font-mono text-[11px] text-espresso/80 tabular-nums">
+              <span className="font-mono text-[12px] text-espresso/80 tabular-nums">
                 {BRAND.rating} average · {BRAND.reviewCount} illustrative client
                 reviews
               </span>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-espresso/60">
+            <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-espresso/60">
               Williamsburg &amp; Austin
             </span>
           </div>
@@ -118,14 +118,14 @@ export function StylistsSection() {
                   &ldquo;{review.quote}&rdquo;
                 </p>
                 <div className="mt-5 flex items-center gap-2.5 border-t border-espresso/10 pt-3.5">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-mono text-[10px] font-medium text-parchment">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-espresso font-mono text-[12px] font-medium text-parchment">
                     {review.initials}
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold text-espresso">
                       {review.name}
                     </p>
-                    <p className="truncate text-[11px] text-muted-ink">
+                    <p className="truncate text-[12px] text-muted-ink">
                       {review.service} · {review.location}
                     </p>
                   </div>

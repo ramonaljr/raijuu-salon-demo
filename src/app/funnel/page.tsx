@@ -8,9 +8,9 @@ import { FunnelWorkspace } from "@/components/funnel/funnel-workspace";
 import { BRAND } from "@/lib/marlowe-data";
 
 export const metadata: Metadata = {
-  title: "Chair & Colour Consultation Funnel + Salon GHL CRM | Marlowe Studio",
+  title: "Chair & Colour Consultation Funnel + Salon CRM | Marlowe Studio",
   description:
-    "Interactive 4-step chair & colour consultation qualifier live-synced with a Salon GoHighLevel CRM command center, AI SMS follow-up, and 5-node automation trace.",
+    "Interactive 4-step chair & colour consultation qualifier live-synced with a Salon CRM, AI SMS follow-up, and 5-node automation trace.",
   robots: { index: false, follow: false },
 };
 
@@ -47,9 +47,12 @@ export default function FunnelPage() {
           </div>
 
           <div className="hidden items-center gap-2 rounded-[4px] border border-bronze/40 bg-bronze/15 px-3.5 py-1.5 md:inline-flex">
-            <Scissors className="h-3.5 w-3.5 text-bronze-light" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-bronze-soft">
-              Funnel + Salon GHL CRM Demo
+            <Scissors
+              className="h-3.5 w-3.5 text-bronze-light"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-bronze-soft">
+              Funnel + Salon CRM Demo
             </span>
           </div>
 
@@ -57,7 +60,10 @@ export default function FunnelPage() {
             href={BRAND.phoneHref}
             className="inline-flex shrink-0 items-center gap-2 rounded-[4px] border border-parchment/18 bg-espresso-elevated px-4 py-2 text-xs font-semibold text-parchment transition-colors hover:border-bronze hover:bg-bronze"
           >
-            <Phone className="h-3.5 w-3.5 text-bronze-light" aria-hidden="true" />
+            <Phone
+              className="h-3.5 w-3.5 text-bronze-light"
+              aria-hidden="true"
+            />
             <span className="font-mono tabular-nums">{BRAND.phone}</span>
           </a>
         </div>

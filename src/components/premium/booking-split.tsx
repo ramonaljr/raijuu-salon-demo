@@ -14,7 +14,7 @@ export function BookingSplit() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           {/* Left: Heading + Studio Info */}
           <div className="lg:col-span-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze-light">
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-bronze-light">
               Williamsburg &amp; Austin
             </p>
             <h2 className="mt-4 text-balance text-[clamp(2.2rem,4.6vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-parchment">
@@ -30,7 +30,7 @@ export function BookingSplit() {
 
             <dl className="mt-10 grid gap-6 border-t border-parchment/14 pt-8 sm:grid-cols-2">
               <div>
-                <dt className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-bronze-light">
+                <dt className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-bronze-light">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   Brooklyn Studio
                 </dt>
@@ -39,7 +39,7 @@ export function BookingSplit() {
                 </dd>
               </div>
               <div>
-                <dt className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-bronze-light">
+                <dt className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-bronze-light">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   Austin Studio
                 </dt>
@@ -48,7 +48,7 @@ export function BookingSplit() {
                 </dd>
               </div>
               <div>
-                <dt className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-bronze-light">
+                <dt className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-bronze-light">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   Hours
                 </dt>
@@ -59,7 +59,7 @@ export function BookingSplit() {
                 </dd>
               </div>
               <div>
-                <dt className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-bronze-light">
+                <dt className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-bronze-light">
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   Front Desk
                 </dt>
@@ -82,7 +82,7 @@ export function BookingSplit() {
           {/* Right: Parchment Booking Card */}
           <div className="lg:col-span-6 lg:pl-8">
             <div className="rounded-[2px] border border-parchment/20 bg-parchment p-7 text-espresso sm:p-10">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze">
+              <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-bronze">
                 {BRAND.availability}
               </p>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.025em] text-espresso sm:text-[1.85rem]">

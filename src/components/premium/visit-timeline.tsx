@@ -27,8 +27,8 @@ export function VisitTimeline() {
         {/* Sticky Top Header (Single H2 only!) */}
         <div className="grid gap-8 border-b border-parchment/14 pb-10 lg:sticky lg:top-[74px] lg:z-20 lg:grid-cols-12 lg:items-end lg:bg-espresso lg:py-6">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-parchment px-2 py-1 font-mono text-[10px] text-espresso">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-parchment px-2 py-1 font-mono text-[12px] text-espresso">
                 07
               </span>
               <span className="bg-parchment/16 px-2.5 py-1 text-parchment">
@@ -89,7 +89,7 @@ export function VisitTimeline() {
 
                 {/* Copy Column */}
                 <div className="lg:col-span-6">
-                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em]">
+                  <div className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em]">
                     <span className="text-bronze-light">{step.number}</span>
                     <span className="text-parchment/30">·</span>
                     <span className="inline-flex items-center gap-1.5 text-muted-inverse">
@@ -104,7 +104,7 @@ export function VisitTimeline() {
                   <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-inverse sm:text-[15px]">
                     {step.description}
                   </p>
-                  <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-bronze-light">
+                  <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.14em] text-bronze-light">
                     {step.comfortNote}
                   </p>
                 </div>

@@ -22,8 +22,8 @@ export function WhyMarlowe() {
         {/* Section Header */}
         <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-parchment/14 pb-10 lg:mb-16 lg:flex-row lg:items-end">
           <div>
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-parchment px-2 py-1 font-mono text-[10px] text-espresso">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-parchment px-2 py-1 font-mono text-[12px] text-espresso">
                 04
               </span>
               <span className="bg-parchment/16 px-2.5 py-1 text-parchment">
@@ -58,7 +58,7 @@ export function WhyMarlowe() {
             >
               {/* Left Editorial Content Column */}
               <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6 lg:p-12">
-                <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-muted-ink tabular-nums">
+                <p className="font-mono text-[12px] font-medium tracking-[0.12em] text-muted-ink tabular-nums">
                   {pillar.countLabel}
                 </p>
 
@@ -74,7 +74,7 @@ export function WhyMarlowe() {
                     {pillar.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="rounded-[2px] bg-stone px-2.5 py-1.5 text-[11px] font-medium text-espresso/85"
+                        className="rounded-[2px] bg-stone px-2.5 py-1.5 text-[12px] font-medium text-espresso/85"
                       >
                         {tag}
                       </li>

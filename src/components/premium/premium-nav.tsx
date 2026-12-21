@@ -208,7 +208,7 @@ export function PremiumNav() {
               className="absolute inset-y-0 right-0 flex w-[min(86vw,340px)] flex-col justify-between border-l border-parchment/12 bg-espresso px-6 pb-24 pt-24 text-parchment shadow-2xl"
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze-light">
+                <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-bronze-light">
                   Navigate Studio
                 </p>
                 <nav aria-label="Mobile links" className="mt-5 flex flex-col">
@@ -220,7 +220,7 @@ export function PremiumNav() {
                       className="flex items-center justify-between border-b border-parchment/10 py-4 text-lg font-medium text-parchment transition-colors hover:text-bronze-light"
                     >
                       <span>{link.label}</span>
-                      <span className="font-mono text-[11px] text-muted-inverse">
+                      <span className="font-mono text-[12px] text-muted-inverse">
                         0{index + 1}
                       </span>
                     </a>

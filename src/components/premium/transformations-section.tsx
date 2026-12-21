@@ -35,8 +35,8 @@ export function TransformationsSection() {
         {/* Section Header */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[11px] font-medium tracking-[0.04em]">
-              <span className="bg-espresso px-2 py-1 font-mono text-[10px] text-parchment">
+            <div className="inline-flex items-center overflow-hidden rounded-[2px] text-[12px] font-medium tracking-[0.04em]">
+              <span className="bg-espresso px-2 py-1 font-mono text-[12px] text-parchment">
                 05
               </span>
               <span className="bg-stone px-2.5 py-1 text-espresso">
@@ -83,7 +83,7 @@ export function TransformationsSection() {
                 }`}
               >
                 <span>{item.tabLabel}</span>
-                <sup className="ml-1 font-mono text-[10px] text-muted-ink tabular-nums">
+                <sup className="ml-1 font-mono text-[12px] text-muted-ink tabular-nums">
                   {item.number}
                 </sup>
                 {active && (
@@ -159,10 +159,10 @@ export function TransformationsSection() {
                   </div>
 
                   {/* Minimal Corner Labels */}
-                  <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-[2px] bg-espresso/85 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-parchment backdrop-blur-sm">
+                  <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-[2px] bg-espresso/85 px-2.5 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-parchment backdrop-blur-sm">
                     {activeCase.beforeLabel ?? "Before"}
                   </span>
-                  <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-[2px] bg-espresso/85 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-parchment backdrop-blur-sm">
+                  <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-[2px] bg-espresso/85 px-2.5 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-parchment backdrop-blur-sm">
                     {activeCase.afterLabel}
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export function TransformationsSection() {
                 <div className="mt-4 flex items-center gap-4">
                   <label
                     htmlFor="marlowe-transformation-range"
-                    className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink"
+                    className="shrink-0 font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink"
                   >
                     Compare
                   </label>
@@ -185,7 +185,7 @@ export function TransformationsSection() {
                     aria-label={`Before and after comparison for ${activeCase.title}`}
                     className="marlowe-slider w-full"
                   />
-                  <span className="w-10 shrink-0 text-right font-mono text-[11px] text-espresso tabular-nums">
+                  <span className="w-10 shrink-0 text-right font-mono text-[12px] text-espresso tabular-nums">
                     {Math.round(splitPercent)}%
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export function TransformationsSection() {
                   alt={activeCase.afterAlt}
                   className="h-full w-full object-cover object-top"
                 />
-                <span className="pointer-events-none absolute right-3 top-3 rounded-[2px] bg-espresso/85 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-parchment backdrop-blur-sm">
+                <span className="pointer-events-none absolute right-3 top-3 rounded-[2px] bg-espresso/85 px-2.5 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-parchment backdrop-blur-sm">
                   {activeCase.afterLabel}
                 </span>
               </figure>
@@ -227,14 +227,14 @@ export function TransformationsSection() {
 
                 <dl className="mt-8 divide-y divide-line border-y border-line text-sm">
                   <div className="py-4">
-                    <dt className="text-[11px] text-muted-ink">Service</dt>
+                    <dt className="text-[12px] text-muted-ink">Service</dt>
                     <dd className="mt-1 font-medium text-espresso">
                       {activeCase.service}
                     </dd>
                   </div>
                   <div className="grid grid-cols-2 gap-4 py-4">
                     <div>
-                      <dt className="text-[11px] text-muted-ink">
+                      <dt className="text-[12px] text-muted-ink">
                         Time in chair
                       </dt>
                       <dd className="mt-1 font-medium text-espresso tabular-nums">
@@ -242,7 +242,7 @@ export function TransformationsSection() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] text-muted-ink">
+                      <dt className="text-[12px] text-muted-ink">
                         Starting rate
                       </dt>
                       <dd className="mt-1 font-mono font-medium text-espresso tabular-nums">
@@ -251,13 +251,13 @@ export function TransformationsSection() {
                     </div>
                   </div>
                   <div className="py-4">
-                    <dt className="text-[11px] text-muted-ink">Stylist</dt>
+                    <dt className="text-[12px] text-muted-ink">Stylist</dt>
                     <dd className="mt-1 font-medium text-espresso">
                       {activeCase.stylist}
                     </dd>
                   </div>
                   <div className="py-4">
-                    <dt className="text-[11px] text-muted-ink">Formula note</dt>
+                    <dt className="text-[12px] text-muted-ink">Formula note</dt>
                     <dd className="mt-1 text-xs leading-relaxed text-muted-ink">
                       {activeCase.formulaNote}
                     </dd>
