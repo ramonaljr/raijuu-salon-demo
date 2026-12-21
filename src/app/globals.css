@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Scissor-Inspired Marlowe Studio Palette */
+  --color-canvas: #f7f5f0;
+  --color-parchment: #f7f5f0;
+  --color-pure: #ffffff;
+  --color-stone: #efece5;
+  --color-travertine: #e6ddd0;
+  --color-travertine-deep: #dad0c0;
+  --color-line: #dcd4c8;
+  --color-line-strong: #c7bdb0;
+
+  --color-espresso: #1e1a16;
+  --color-espresso-elevated: #2a241e;
+  --color-espresso-card: #241f1a;
+  --color-espresso-line: rgba(247, 245, 240, 0.14);
+
+  --color-bronze: #9f836a;
+  --color-bronze-hover: #886e56;
+  --color-bronze-light: #b89d84;
+  --color-bronze-soft: #efe6dc;
+  --color-bronze-glow: rgba(159, 131, 106, 0.18);
+
+  --color-ink: #1e1a16;
+  --color-muted-ink: #625a52;
+  --color-muted-inverse: #b7aea4;
+
+  /* Typography */
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f7f5f0;
+    color: #1e1a16;
+  }
+
+  body {
+    background-color: #f7f5f0;
+    color: #1e1a16;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #9f836a;
+    color: #f7f5f0;
+  }
+}
+
+/* Subtle architectural grid texture for espresso obsidian dark bands (Visit, CRM, Footer) */
+.marlowe-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(247, 245, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 245, 240, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Delicate linen grain dots for travertine sand & parchment bands */
+.marlowe-dots-light {
+  background-image: radial-gradient(rgba(30, 26, 22, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Custom hairline range slider for Before/After hair transformations */
+input[type="range"].marlowe-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #dcd4c8;
+  outline: none;
+}
+
+input[type="range"].marlowe-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1e1a16;
+  border: 2.5px solid #b89d84;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(30, 26, 22, 0.28);
+}
+
+input[type="range"].marlowe-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #1e1a16;
+  border: 2.5px solid #b89d84;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(30, 26, 22, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
