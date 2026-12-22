@@ -201,22 +201,72 @@ const CONFIG: CrmConfig<CrmLead> = {
       },
     },
   ],
+  companies: {
+    fields: [
+      { id: "rate", label: "Team rate", type: "text" },
+      { id: "chairs", label: "Chairs per visit", type: "number" },
+    ],
+    records: () => [
+      {
+        name: "Petal & Vow Weddings",
+        people: ["Elena Vance"],
+        values: {
+          status: "Partner",
+          industry: "Weddings",
+          rate: "15% off for bridal parties",
+          chairs: 5,
+        },
+      },
+      {
+        name: "Studio North Photo",
+        people: ["Naomi Reyes", "Jules Park"],
+        values: {
+          status: "Active",
+          industry: "Photography",
+          rate: "Shoot day rate",
+          chairs: 2,
+        },
+      },
+      {
+        name: "The Marlowe Theatre",
+        people: ["Marcus Hale"],
+        values: {
+          status: "Active",
+          industry: "Theatre",
+          rate: "Cast rate",
+          chairs: 3,
+        },
+      },
+      {
+        name: "Atelier Rue",
+        values: { status: "Prospect", industry: "Fashion" },
+      },
+    ],
+  },
   rules: [
     {
       when: { type: "created" },
       if: { field: "value", op: "more", value: "300" },
-      then: { type: "task", title: "Ask {name} for hair photos", days: 0 },
+      steps: [{ type: "task", title: "Ask {name} for hair photos", days: 0 }],
     },
     {
       when: { type: "stage", stage: "chair-booked" },
-      then: { type: "task", title: "Set out color for {name}", days: 1 },
+      steps: [{ type: "task", title: "Set out color for {name}", days: 1 }],
     },
     {
       when: { type: "stage", stage: "rebook-drip" },
-      then: {
-        type: "message",
-        text: "Hi {name}, it is nearly time for your next visit. Want the same chair again?",
-      },
+      steps: [
+        {
+          type: "message",
+          text: "Hi {name}, it is nearly time for your next visit. Want the same chair again?",
+        },
+        { type: "wait", amount: 2, unit: "days" },
+        {
+          type: "check",
+          filter: { field: "stage", op: "is", value: "rebook-drip" },
+        },
+        { type: "task", title: "Text {name} to rebook", days: 0 },
+      ],
     },
   ],
   toDeal: (lead) => ({
