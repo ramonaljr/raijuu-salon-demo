@@ -13,7 +13,7 @@ export function ClosingCta() {
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:px-10">
         <div className="max-w-2xl">
           <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-bronze-light">
-            Marlowe Studio · New York &amp; Austin
+            Marlowe Studio · Williamsburg &amp; Austin
           </p>
           <h2 className="mt-4 text-balance text-[clamp(2.4rem,5.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.035em] text-parchment">
             Ready for your{" "}

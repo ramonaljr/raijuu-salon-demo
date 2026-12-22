@@ -44,7 +44,7 @@ export function TransformationsSection() {
               </span>
             </div>
             <h2 className="mt-5 text-balance text-[clamp(2rem,4.4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-espresso">
-              Real results,{" "}
+              Before and after,{" "}
               <span className="font-serif text-[1.08em] font-normal italic text-bronze">
                 side by side.
               </span>
@@ -53,8 +53,8 @@ export function TransformationsSection() {
 
           <p className="max-w-xs text-sm leading-relaxed text-muted-ink lg:col-span-4 lg:justify-self-end">
             {hasGenuinePair
-              ? "Drag the handle to compare. Every result comes from our own chairs, photographed in the studio on the day."
-              : "Finished studio portrait photographed directly after service in natural studio light."}
+              ? "Drag the handle to compare. These are sample photos for the demo. On your site, they would be your own clients."
+              : "A sample photo for the demo. On your site, it would be your own client."}
           </p>
         </div>
 
