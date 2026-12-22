@@ -1,16 +1,13 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
-import type { CrmConfig, CrmProps, MessageRole } from "@/components/crm/types";
+import { day } from "@/components/crm/store";
+import type { CrmConfig, CrmProps } from "@/components/crm/types";
 import {
   CRM_SIMULATED_LEADS,
   CRM_STAGES,
   type CrmLead,
-  type CrmStageId,
 } from "@/lib/marlowe-data";
-
-const newId = (id: string) =>
-  `${id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
 
@@ -84,6 +81,144 @@ const CONFIG: CrmConfig<CrmLead> = {
         "Saturday at 11:00 AM is open. Reply YES and we will hold it.",
     },
   ],
+  fields: [
+    { id: "hair", label: "Hair notes", type: "text" },
+    { id: "time", label: "Chair time", type: "text" },
+    { id: "deposit", label: "Deposit paid", type: "yesno" },
+    { id: "patch", label: "Patch test on", type: "date" },
+    { id: "allergies", label: "Allergies", type: "text" },
+    { id: "drink", label: "Favorite drink", type: "text" },
+  ],
+  objects: [
+    {
+      id: "formulas",
+      label: "Color formulas",
+      single: "Color formula",
+      fields: [
+        { id: "name", label: "Formula", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Testing", "Current", "Retired"],
+        },
+        { id: "mix", label: "Mix", type: "text" },
+        {
+          id: "developer",
+          label: "Developer",
+          type: "choice",
+          options: ["10 vol", "20 vol", "30 vol"],
+        },
+        { id: "minutes", label: "Minutes", type: "number" },
+        { id: "used", label: "Last used", type: "date" },
+      ],
+    },
+    {
+      id: "rebookings",
+      label: "Rebookings",
+      single: "Rebooking",
+      fields: [
+        { id: "name", label: "Service", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Due soon", "Text sent", "Booked", "Lapsed"],
+        },
+        { id: "due", label: "Due", type: "date" },
+        { id: "weeks", label: "Every how many weeks", type: "number" },
+        { id: "value", label: "Visit value", type: "money" },
+      ],
+    },
+  ],
+  records: () => [
+    {
+      object: "formulas",
+      person: "Elena Vance",
+      values: {
+        name: "Warm copper balayage",
+        status: "Current",
+        mix: "7.44 + 8.34, 1 to 1",
+        developer: "20 vol",
+        minutes: 35,
+        used: day(-44),
+      },
+    },
+    {
+      object: "formulas",
+      person: "Naomi Reyes",
+      values: {
+        name: "Formula 418, curl gloss",
+        status: "Current",
+        mix: "5N clear gloss, 1 to 2",
+        developer: "10 vol",
+        minutes: 20,
+        used: day(-33),
+      },
+    },
+    {
+      object: "formulas",
+      person: "Jules Park",
+      values: {
+        name: "Espresso gloss",
+        status: "Testing",
+        mix: "4.15 + 5.0, 1 to 1",
+        developer: "10 vol",
+        minutes: 25,
+      },
+    },
+    {
+      object: "rebookings",
+      person: "Naomi Reyes",
+      values: {
+        name: "Curly dry sculpt",
+        status: "Due soon",
+        due: day(9),
+        weeks: 6,
+        value: 295,
+      },
+    },
+    {
+      object: "rebookings",
+      person: "Marcus Hale",
+      values: {
+        name: "Crop and skin fade",
+        status: "Text sent",
+        due: day(21),
+        weeks: 4,
+        value: 215,
+      },
+    },
+    {
+      object: "rebookings",
+      person: "Elena Vance",
+      values: {
+        name: "Gloss refresh",
+        status: "Booked",
+        due: day(48),
+        weeks: 8,
+        value: 180,
+      },
+    },
+  ],
+  rules: [
+    {
+      when: { type: "created" },
+      if: { field: "value", op: "more", value: "300" },
+      then: { type: "task", title: "Ask {name} for hair photos", days: 0 },
+    },
+    {
+      when: { type: "stage", stage: "chair-booked" },
+      then: { type: "task", title: "Set out color for {name}", days: 1 },
+    },
+    {
+      when: { type: "stage", stage: "rebook-drip" },
+      then: {
+        type: "message",
+        text: "Hi {name}, it is nearly time for your next visit. Want the same chair again?",
+      },
+    },
+  ],
   toDeal: (lead) => ({
     id: lead.id,
     name: lead.name,
@@ -98,11 +233,11 @@ const CONFIG: CrmConfig<CrmLead> = {
     age: lead.lastActivity,
     slot: lead.slotLabel === "Unscheduled" ? undefined : lead.slotLabel,
     live: lead.isLiveSubmission,
-    fields: [
-      { label: "Hair notes", value: lead.textureNote },
-      { label: "Chair time", value: lead.durationLabel },
-      { label: "Deposit", value: lead.depositPaid ? "Paid" : "Not paid" },
-    ],
+    values: {
+      hair: lead.textureNote,
+      time: lead.durationLabel,
+      deposit: lead.depositPaid,
+    },
     messages: lead.messages.map((m) => ({
       id: m.id,
       role:
@@ -110,20 +245,6 @@ const CONFIG: CrmConfig<CrmLead> = {
       text: m.text,
       time: m.time,
     })),
-  }),
-  move: (lead, stage) => ({ ...lead, stage: stage as CrmStageId }),
-  addMessage: (lead, role: MessageRole, text) => ({
-    ...lead,
-    lastActivity: "Just now",
-    messages: [
-      ...lead.messages,
-      {
-        id: newId(lead.id),
-        sender: role === "in" ? "client" : role === "out" ? "studio" : "ai",
-        text,
-        time: "Just now",
-      },
-    ],
   }),
   sample: (n, id) => ({
     ...CRM_SIMULATED_LEADS[n % CRM_SIMULATED_LEADS.length],

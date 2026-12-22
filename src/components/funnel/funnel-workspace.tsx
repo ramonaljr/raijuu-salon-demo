@@ -191,7 +191,6 @@ export function FunnelWorkspace() {
           ) : (
             <CrmDashboard
               leads={leads}
-              setLeads={setLeads}
               focusedLeadId={selectedLeadId}
               onOpenFunnel={() => switchView("funnel")}
             />
