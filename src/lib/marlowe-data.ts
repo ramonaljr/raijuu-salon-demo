@@ -760,7 +760,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-demo",
     question: "Is Marlowe Studio a real salon?",
     answer:
-      "No, Marlowe Studio is a fictional concept showcase demonstrating a full-stack salon site, interactive chair estimator, consultation funnel, and GoHighLevel-style CRM pipeline. No real cards are charged and no real SMS messages are sent.",
+      "No, Marlowe Studio is a fictional concept showcase demonstrating a full-stack salon site, interactive chair estimator, consultation funnel, and CRM pipeline. No real cards are charged and no real SMS messages are sent.",
   },
 ];
 
@@ -1048,7 +1048,7 @@ export function buildWebhookPayload(params: {
     routing: {
       score: params.score.score,
       tier: params.score.tier,
-      ghlPipeline: "marlowe_chair_pipeline",
+      crmPipeline: "marlowe_chair_pipeline",
       initialStage: "style-matched",
       rebookDripDays: 42,
       demoMode: true,
