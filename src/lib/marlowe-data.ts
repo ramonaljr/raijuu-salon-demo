@@ -524,7 +524,7 @@ export const TRANSFORMATIONS: TransformationCase[] = [
     service: "Skin fade and beard sculpt",
     stylist: "Mateo Ruiz, senior barber",
     duration: "45 min",
-    priceUsd: 65,
+    priceUsd: 78,
     formulaNote:
       "0.5–2 taper transition, scissor-over-comb crown texture, eucalyptus hot towel, and matte clay finish.",
     afterLabel: "Studio finish",
@@ -1003,14 +1003,13 @@ export function scoreSalonLead(input: SalonScoreInput): SalonScoreResult {
 export function buildSmsPreview(
   firstName: string,
   stylistFirstName: string,
-  score: number,
   slotLabel?: string
 ): string {
   const cleanName = firstName.trim() || "there";
   const slotText = slotLabel
     ? `We held ${slotLabel} with ${stylistFirstName}`
     : `${stylistFirstName} has chair openings this week`;
-  return `Hi ${cleanName} — Marlowe Studio here ✂️ ${slotText} (Match score ${score}/100). Reply YES to confirm & we'll text your colour-prep card + deposit link. Demo only, no real SMS sent.`;
+  return `Hi ${cleanName} — Marlowe Studio here ✂️ ${slotText}. Reply YES to confirm & we'll text your colour-prep card + deposit link. Demo only, no real SMS sent.`;
 }
 
 export function buildWebhookPayload(params: {
