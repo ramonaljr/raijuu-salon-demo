@@ -106,7 +106,7 @@ export function HeroChair() {
                 <span className="mr-2.5 rounded-[2px] bg-espresso px-2 py-0.5 text-[12px] text-parchment">
                   01
                 </span>
-                Hair studio, Brooklyn
+                Hair studio, Williamsburg &amp; Austin
               </motion.div>
 
               <h1 className="mt-5 font-sans text-[clamp(3.1rem,7.4vw,6.75rem)] font-medium leading-[0.96] tracking-[-0.045em] text-espresso">
@@ -183,7 +183,7 @@ export function HeroChair() {
                     Skin fade and beard
                   </span>
                   <span className="mt-1 block text-[12px] tabular-nums text-muted-ink">
-                    45 min, from $65
+                    45 min, from $78
                   </span>
                 </span>
                 <ArrowUpRight

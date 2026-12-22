@@ -110,7 +110,7 @@ export function BookingSplit() {
                 <li className="flex items-center justify-between">
                   <span>Skin fade &amp; beard</span>
                   <span className="font-mono text-xs text-muted-ink tabular-nums">
-                    45 min · from $65
+                    45 min · from $78
                   </span>
                 </li>
               </ul>
