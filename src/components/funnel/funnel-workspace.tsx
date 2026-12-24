@@ -6,6 +6,7 @@ import { LayoutDashboard, Scissors } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FunnelFlow } from "@/components/funnel/funnel-flow";
 import { CrmDashboard } from "@/components/funnel/crm-dashboard";
+import { ingestLiveLead } from "@/components/crm/adapters";
 import { CRM_INITIAL_LEADS, type CrmLead } from "@/lib/marlowe-data";
 
 type WorkspaceView = "funnel" | "crm";
@@ -44,6 +45,26 @@ export function FunnelWorkspace() {
     setLeads((prev) => [lead, ...prev]);
     setSelectedLeadId(lead.id);
     setNewBadgeCount((n) => n + 1);
+    void ingestLiveLead(
+      {
+        id: lead.id,
+        name: lead.name,
+        email: lead.email,
+        phone: lead.phone,
+        title: lead.service,
+        value: lead.estimatedValueUsd,
+        score: lead.score,
+        stage: lead.stage,
+        owner: lead.stylist,
+        source: lead.channel,
+        age: lead.lastActivity,
+        ...(lead.slotLabel && lead.slotLabel !== "Unscheduled"
+          ? { slot: lead.slotLabel }
+          : {}),
+        live: true,
+      },
+      "/salon-demo",
+    );
   }, []);
 
   const handleSlotBooked = useCallback(
