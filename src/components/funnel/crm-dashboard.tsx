@@ -10,11 +10,27 @@ import type {
   SavedView,
 } from "@/components/crm/types";
 import {
+  attributionValues,
+  type UtmAttribution,
+} from "@/components/crm/funnel";
+import {
   CRM_INITIAL_LEADS,
   CRM_SIMULATED_LEADS,
   CRM_STAGES,
   type CrmLead,
 } from "@/lib/marlowe-data";
+
+export type FunnelLeadExtra = CrmLead & {
+  bookedSlotStart?: string;
+  bookedSlotEnd?: string;
+  bookedResource?: string;
+  attribution?: UtmAttribution;
+  attributionSource?: string;
+  attributionTags?: string[];
+};
+
+const isColourService = (service: string) =>
+  /balayage|colour|color|gloss|toner|highlight|blonde|dye/i.test(service);
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
 const STYLIST_NAMES = [...new Set(CRM_INITIAL_LEADS.map((l) => l.stylist))];
@@ -556,6 +572,81 @@ const CONFIG: CrmConfig<CrmLead> = {
       time: m.time,
     })),
   }),
+  onFunnelLead: (rawLead, deal) => {
+    const lead = rawLead as FunnelLeadExtra;
+    const utmVals = attributionValues(lead.attribution);
+    const values = {
+      hair: lead.textureNote,
+      time: lead.durationLabel,
+      deposit: lead.depositPaid,
+      ...Object.fromEntries(
+        Object.entries(deal.values).filter(([k]) =>
+          /^(utm_|gclid|fbclid|msclkid|ref|referrer)/.test(k),
+        ),
+      ),
+      ...utmVals,
+    };
+
+    const hasSlot =
+      Boolean(lead.slotLabel) &&
+      lead.slotLabel !== "Unscheduled" &&
+      lead.slotLabel !== "Awaiting chair selection";
+
+    let event: (Omit<CalendarEvent, "id"> & { id?: string }) | undefined;
+    if (hasSlot) {
+      const range =
+        lead.bookedSlotStart && lead.bookedSlotEnd
+          ? { start: lead.bookedSlotStart, end: lead.bookedSlotEnd }
+          : nextChairRange(lead.slotLabel, lead.durationLabel);
+      if (range) {
+        event = {
+          id: `evt-funnel-${deal.id}`,
+          title: `${lead.name} — ${lead.service}`,
+          start: range.start,
+          end: range.end,
+          dealId: deal.id,
+          resource: lead.bookedResource || lead.stylist,
+          status: lead.stage === "chair-booked" ? "confirmed" : "tentative",
+          notes: `${lead.durationLabel} · ${lead.textureNote}`,
+        };
+      }
+    }
+
+    const records: Array<{
+      id?: string;
+      object: string;
+      values: Record<string, string | number | boolean | null>;
+    }> = [];
+
+    if (isColourService(lead.service)) {
+      const mins = parseDurationMinutes(lead.durationLabel);
+      records.push({
+        id: `rec-funnel-formulas-${deal.id}-0`,
+        object: "formulas",
+        values: {
+          name: `${lead.service} formula`,
+          status: "Testing",
+          mix: lead.textureNote,
+          developer: "20 vol",
+          minutes: mins >= 120 ? 35 : 20,
+        },
+      });
+    }
+
+    records.push({
+      id: `rec-funnel-rebookings-${deal.id}-0`,
+      object: "rebookings",
+      values: {
+        name: lead.service,
+        status: lead.stage === "chair-booked" ? "Booked" : "Due soon",
+        due: day(42),
+        weeks: 6,
+        value: lead.estimatedValueUsd,
+      },
+    });
+
+    return { values, ...(event ? { event } : {}), records };
+  },
   sample: (n, id) => ({
     ...CRM_SIMULATED_LEADS[n % CRM_SIMULATED_LEADS.length],
     id,
@@ -570,4 +661,9 @@ export function CrmDashboard(props: CrmProps<CrmLead>) {
 }
 
 /** Shared with the form, so both sides show the same steps and colours */
-export const CRM_LOOK = { steps: CONFIG.steps, theme: CONFIG.theme };
+export const CRM_LOOK = {
+  steps: CONFIG.steps,
+  theme: CONFIG.theme,
+  storageKey: "crm:Marlowe",
+  basePath: CONFIG.basePath,
+};

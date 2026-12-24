@@ -27,7 +27,10 @@ export default function FunnelPage() {
   return (
     <div className="flex min-h-screen flex-col bg-espresso text-parchment">
       {/* Cohesive Scissor Espresso + Warm Bronze Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-parchment/12 bg-espresso/92 backdrop-blur-xl">
+      <header
+        data-funnel-chrome
+        className="sticky top-0 z-40 border-b border-parchment/12 bg-espresso/92 backdrop-blur-xl"
+      >
         <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <div className="flex items-center gap-4">
             <Link
@@ -76,14 +79,19 @@ export default function FunnelPage() {
           className="pointer-events-none absolute -top-28 left-1/2 h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-bronze/12 blur-[120px]"
         />
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-12 lg:px-10">
+        <div
+          data-funnel-embed-shell
+          className="relative mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-12 lg:px-10"
+        >
           <Suspense fallback={<FunnelWorkspaceFallback />}>
             <FunnelWorkspace />
           </Suspense>
         </div>
       </main>
 
-      <SiteFooter tone="dark" />
+      <div data-funnel-chrome>
+        <SiteFooter tone="dark" />
+      </div>
     </div>
   );
 }
