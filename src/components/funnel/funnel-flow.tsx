@@ -30,6 +30,7 @@ import {
   loadFunnelDraft,
   readBusyEvents,
   saveFunnelDraft,
+  subscribeBusyEvents,
   useFunnelCurrency,
   type CalendarInviteInput,
   type SlotOption,
@@ -234,18 +235,23 @@ export function FunnelFlow({
 
   useEffect(() => {
     let active = true;
-    const localEvents = readBusyEvents(CRM_LOOK.storageKey);
-    setBusyEvents(localEvents);
-    void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveEvents) => {
-      if (!active || liveEvents.length === 0) return;
-      const seen = new Set(localEvents.map((e) => e.id));
-      setBusyEvents([
-        ...localEvents,
-        ...liveEvents.filter((e) => !seen.has(e.id)),
-      ]);
-    });
+    const refresh = () => {
+      const localEvents = readBusyEvents(CRM_LOOK.storageKey);
+      setBusyEvents(localEvents);
+      void fetchLiveBusyEvents(CRM_LOOK.basePath).then((liveEvents) => {
+        if (!active || liveEvents.length === 0) return;
+        const seen = new Set(localEvents.map((e) => e.id));
+        setBusyEvents([
+          ...localEvents,
+          ...liveEvents.filter((e) => !seen.has(e.id)),
+        ]);
+      });
+    };
+    refresh();
+    const unsubscribe = subscribeBusyEvents(CRM_LOOK.storageKey, refresh);
     return () => {
       active = false;
+      unsubscribe();
     };
   }, [submittedLeadId]);
 

@@ -27,6 +27,7 @@ export type FunnelLeadExtra = CrmLead & {
   attribution?: UtmAttribution;
   attributionSource?: string;
   attributionTags?: string[];
+  tags?: string[];
 };
 
 const isColourService = (service: string) =>
@@ -559,6 +560,7 @@ const CONFIG: CrmConfig<CrmLead> = {
     age: lead.lastActivity,
     slot: lead.slotLabel === "Unscheduled" ? undefined : lead.slotLabel,
     live: lead.isLiveSubmission,
+    tags: (lead as FunnelLeadExtra).tags,
     values: {
       hair: lead.textureNote,
       time: lead.durationLabel,
