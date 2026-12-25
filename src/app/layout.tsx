@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import { DemoSwitcher } from "@/components/demo-switcher";
 import { PageMotion } from "@/components/page-motion";
+import { SiteChatbot } from "@/components/site-chatbot";
 import { BRAND } from "@/lib/marlowe-data";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
         {children}
         <PageMotion />
         <DemoSwitcher />
+        <SiteChatbot />
       </body>
     </html>
   );
